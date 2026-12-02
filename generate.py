@@ -736,18 +736,27 @@ def main() -> int:
     models.update(ours.our_models())
 
     # espeak-ng-data convention: piper/coqui/mimic3/melo vits archives
-    # ship the espeak-ng phoneme data directory. Sherpa-onnx 2.x dropped
-    # the runtime phonemizer, but the data is the per-voice phonetic
-    # source an external front-end bridges from (#92). Mark it so
-    # consumers know a bridge path exists even without a bundle.
+    # AND every kokoro archive ship the espeak-ng phoneme data directory
+    # (verified against the release tarballs: kokoro-int8-en-v0_19 carries
+    # 355 files / ~17 MB dated 2023-11-28; the sherpa-onnx docs list the
+    # same directory for kokoro-en-v0_19 and the multi-lang builds).
+    # Sherpa-onnx 2.x dropped the runtime phonemizer, but the data is
+    # the per-voice phonetic source an external front-end bridges from
+    # (#92). Mark it so consumers know a bridge path exists even
+    # without a bundle — and, because espeak-ng is GPL-3.0-or-later
+    # while the entry `license` covers only the model weights, so a
+    # redistributor knows the archive is NOT all `license`-licensed
+    # (rust-tts-wrapper #159; see README "Archive contents vs. license").
     for mid, entry in models.items():
-        if (
-            entry.get("model_type") == "vits"
+        model_type = entry.get("model_type")
+        ships_espeak = model_type == "kokoro" or (
+            model_type == "vits"
             and any(
                 tag in mid.lower()
                 for tag in ("piper", "coqui", "mimic3", "melo")
             )
-        ):
+        )
+        if ships_espeak:
             entry.setdefault("espeak_data", "espeak-ng-data")
 
     # Preserve any manual edits on ids we didn't re-derive this run.

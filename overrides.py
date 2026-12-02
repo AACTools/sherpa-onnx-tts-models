@@ -323,6 +323,14 @@ MODEL_OVERRIDES: dict[str, dict] = {
         "source_url": "https://huggingface.co/hexgrad/Kokoro-82M",
         "voice_names": KOKORO_EN_V0_19_VOICES,
     },
+    # The int8 build is the same 11-speaker graph quantised (same
+    # voices.bin); overrides key on the exact id, so the quantisation
+    # variant needs its own row or it falls back to "Speaker N"
+    # (rust-tts-wrapper #160).
+    "kokoro-en-int8-v0_19": {
+        "source_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+        "voice_names": KOKORO_EN_V0_19_VOICES,
+    },
     # New packaged zero-shot models.
     "kyutai-en-pocket-tts": {
         "source_url": "https://huggingface.co/kyutai/pocket-tts",
