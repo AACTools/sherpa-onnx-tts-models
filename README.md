@@ -73,7 +73,8 @@ Every entry in `models.json` conforms to `schema.json`. The fields:
 | `min_sherpa_onnx_version` | string | First sherpa-onnx release supporting this `model_type`. |
 | `deprecated` | bool | `true` when the upstream is archived / no longer recommended. |
 | `deprecation_note` | string | Why it's deprecated, and any migration path. |
-| `voice_names` | object | Optional `{sid: name}` mapping (e.g. Supertonic `M1`–`M5`, `F1`–`F5`). |
+| `voice_names` | object | Optional `{sid: name}` mapping (e.g. Supertonic `M1`–`M5`, `F1`–`F5`; Kokoro en-v0_19 `af`, `af_bella`, …). Curated per *id*, so every quantisation variant of a voice needs its own row. |
+| `espeak_data` | string | Present (`"espeak-ng-data"`) when the archive bundles the espeak-ng phoneme-data directory. **That directory is GPL-3.0-or-later and is not covered by `license`** — see [Archive contents vs. license](#archive-contents-vs-license). |
 | `tags` | array | Search facets: `on-device`, `multilingual`, `multi-speaker`, `int8`, … |
 | `url_valid` | bool | Set by `--validate`; absent until the URL has been HEAD-checked. |
 
@@ -192,6 +193,48 @@ Notable examples:
   trained on the CC-BY-NC-4.0 Emilia dataset — treat as non-commercial until
   verified.
 - **vits-zh-ll** (`csukuangfj-zh-ll`) — `unknown`: no license stated upstream.
+
+## Archive contents vs. license
+
+`license` describes the **model weights**. Several upstream archives
+bundle more than weights, and the extras carry their own terms:
+
+| Archive bundles | Covered by `license`? | Marked by |
+|---|---|---|
+| `model[.int8].onnx`, `voices.bin`, `tokens.txt`, the archive's `LICENSE` | yes | — |
+| `espeak-ng-data/` (phoneme data, ~355 files / ~17 MB) | **no — GPL-3.0-or-later** ([espeak-ng](https://github.com/espeak-ng/espeak-ng/blob/master/COPYING)) | `espeak_data` |
+
+Other bundled data (`dict/`, `lexicon-*.txt`, `*.fst` in the multi-lingual
+kokoro archives) is not covered by this check — verify per archive.
+
+Every piper / coqui / mimic3 / melo **vits** archive and **every kokoro**
+archive ships `espeak-ng-data/` with no notice of its own — the only
+`LICENSE` inside is the model's. Sherpa-onnx 2.x removed the runtime
+phonemizer and never reads the directory, so for a 2.x consumer it is
+dead weight *and* an un-noticed GPL component.
+
+Provenance check for `kokoro-int8-en-v0_19` (2026-12, archive digest
+`c9f0dd39…c08bd` matches the registry `sha256`): the five model files
+are dated 2025-08-10 and ship the 202-line Apache-2.0 `LICENSE` from
+[hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M); the
+355 `espeak-ng-data` files are dated 2023-11-28 (an espeak-ng snapshot
+from the original model export) and carry no licence file. Nothing in
+the archive attributes them, so the registry records the fact via
+`espeak_data` rather than extending `license` to cover them.
+
+**Redistributing a voice pack.** Either strip `espeak-ng-data/` from
+the installed directory (rust-tts-wrapper's installer does this at
+install time, so an installed pack is exactly the licensed files), or
+re-pack one yourself from the verified archive:
+
+```bash
+curl -L -o k.tar.bz2 <url> && echo "<sha256>  k.tar.bz2" | sha256sum -c
+mkdir k && tar xjf k.tar.bz2 -C k && rm -rf k/*/espeak-ng-data
+# now a tar of k/ contains only the Apache-2.0 model files + its LICENSE
+```
+
+Do not redistribute the upstream tarball as "Apache-2.0" on the
+strength of `license` alone.
 
 ## License
 

@@ -1247,7 +1247,7 @@
     "license_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/LICENSE",
     "min_sherpa_onnx_version": "1.10.0",
     "engines": "sherpa-onnx",
-    "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models",
+    "source_url": "https://huggingface.co/hexgrad/Kokoro-82M",
     "tags": [
       "kokoro",
       "multi-speaker",
@@ -1255,7 +1255,21 @@
       "sherpa-onnx",
       "patched"
     ],
-    "deprecated": false
+    "deprecated": false,
+    "voice_names": {
+      "0": "af",
+      "1": "af_bella",
+      "2": "af_nicole",
+      "3": "af_sarah",
+      "4": "af_sky",
+      "5": "am_adam",
+      "6": "am_michael",
+      "7": "bf_emma",
+      "8": "bf_isabella",
+      "9": "bm_george",
+      "10": "bm_lewis"
+    },
+    "espeak_data": "espeak-ng-data"
   },
   "kokoro-en-v0_19": {
     "id": "kokoro-en-v0_19",
@@ -1303,7 +1317,8 @@
       "8": "bf_isabella",
       "9": "bm_george",
       "10": "bm_lewis"
-    }
+    },
+    "espeak_data": "espeak-ng-data"
   },
   "kokoro-zh_en-int8": {
     "id": "kokoro-zh_en-int8",
@@ -1344,7 +1359,8 @@
       "sherpa-onnx",
       "patched"
     ],
-    "deprecated": false
+    "deprecated": false,
+    "espeak_data": "espeak-ng-data"
   },
   "kokoro-zh_en-multi-lang": {
     "id": "kokoro-zh_en-multi-lang",
@@ -1385,7 +1401,8 @@
       "sherpa-onnx",
       "patched"
     ],
-    "deprecated": false
+    "deprecated": false,
+    "espeak_data": "espeak-ng-data"
   },
   "kyutai-en-pocket-tts": {
     "id": "kyutai-en-pocket-tts",
@@ -1406,7 +1423,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-pocket-tts-2026-01-26.tar.bz2",
     "compression": true,
     "filesize_mb": 160.36,
-    "sha256": "61422a478ef09d9b2c067261fb822e11786e0c86842c76d8633b7069968be7b5",
+    "sha256": "cb2eab02aa70db813129d6d601cd5134ab0fcf55b557d0ee12460f2332200321",
     "description": "Kyutai PocketTTS zero-shot voice-cloning TTS — English; needs a short reference audio clip (no transcript)",
     "license": "CC-BY-4.0",
     "license_url": "https://huggingface.co/kyutai/pocket-tts",
@@ -1441,7 +1458,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-pocket-tts-int8-2026-01-26.tar.bz2",
     "compression": true,
     "filesize_mb": 93.78,
-    "sha256": "2f3b88823cbbb9bf0b2477ec8ae7b3fec417b3a87b6bb5f256dba66f2ad967cb",
+    "sha256": "f4da7c7bd465f7b91e89191487fe90504396a51d6f0bcf94d0787633e2657293",
     "description": "Kyutai PocketTTS zero-shot voice-cloning TTS — English; needs a short reference audio clip (no transcript)",
     "license": "CC-BY-4.0",
     "license_url": "https://huggingface.co/kyutai/pocket-tts",

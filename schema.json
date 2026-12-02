@@ -216,7 +216,7 @@
     },
     "espeak_data": {
       "type": "string",
-      "description": "Relative path to espeak-ng phoneme data shipped INSIDE the voice archive (piper voices carry 'espeak-ng-data/'). Sherpa-onnx 2.x dropped the runtime espeak phonemizer; the data is the per-voice phonetic source an external front-end (rust-tts-wrapper, floravox) can bridge from. Omitted when the archive carries none."
+      "description": "Relative path to espeak-ng phoneme data shipped INSIDE the voice archive (piper, coqui, mimic3, melo vits and every kokoro archive carry 'espeak-ng-data/'). Sherpa-onnx 2.x dropped the runtime espeak phonemizer and never reads it; the data is the per-voice phonetic source an external front-end (rust-tts-wrapper, floravox) can bridge from. LICENSE NOTE: espeak-ng is GPL-3.0-or-later and this directory is NOT covered by the entry's `license` (which describes the model weights only) — the upstream archives ship no notice for it. Strip the directory (rust-tts-wrapper's installer does) before redistributing an installed pack. Omitted when the archive carries none."
     },
     "aliases": {
       "type": "array",
