@@ -1,0 +1,119 @@
+name: Suggest a model
+description: Propose an on-device TTS voice or model for the registry.
+labels: [model-suggestion]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping grow the registry. A maintainer reviews every submission before it appears in `models.json`.
+
+        Please [search the model browser](https://aactools.github.io/sherpa-onnx-tts-models/) first. Models published on the sherpa-onnx `tts-models` release are registered automatically, so if a voice is already listed and something about it is wrong, describe what needs fixing instead.
+  - type: input
+    id: source
+    attributes:
+      label: Upstream model card or repository
+      description: Where the model is published and described (Hugging Face, GitHub, a project page…).
+      placeholder: https://huggingface.co/user/model
+    validations:
+      required: true
+  - type: input
+    id: artifact-url
+    attributes:
+      label: Exact artifact URL
+      description: Direct link to the archive or ONNX file. Pin it to a release or commit rather than a branch, so the file cannot change underneath the registry.
+      placeholder: https://huggingface.co/user/model/resolve/v1.0/voice.tar.bz2
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release tag, commit or upload date of that artifact.
+      placeholder: v1.0
+  - type: input
+    id: language
+    attributes:
+      label: Language or locale
+      description: The language name and its ISO code where you know it — `cy`, `en-GB`, `guj` (ISO 639-3 is fine).
+      placeholder: Welsh (cy)
+    validations:
+      required: true
+  - type: dropdown
+    id: model-type
+    attributes:
+      label: Model format
+      description: The registry's `model_type` — the runtime config branch that loads the model.
+      options:
+        - vits
+        - matcha
+        - kokoro
+        - kitten
+        - supertonic
+        - zipvoice
+        - pocket
+        - mms
+        - omnivoice
+        - floravox-student
+        - Other or not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine that runs it
+      options:
+        - sherpa-onnx
+        - floravox
+        - omnivoice-local
+        - rust-tts-wrapper
+        - Other or not sure
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: As stated by the publisher, as an SPDX identifier where possible. Leave blank if none is stated.
+      placeholder: CC-BY-4.0
+  - type: input
+    id: license-url
+    attributes:
+      label: License URL
+      description: Link to the license text, or to the page that states it.
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Training provenance
+      description: Training data, base model and fine-tuning lineage, where known.
+  - type: input
+    id: sample-rate
+    attributes:
+      label: Sample rate (Hz)
+      description: Output audio rate, e.g. 16000, 22050 or 24000.
+  - type: input
+    id: speakers
+    attributes:
+      label: Number of speakers
+      description: Preset voices the model exposes; 1 for single-voice and voice-cloning models.
+  - type: input
+    id: runtime
+    attributes:
+      label: Known working runtime
+      description: The engine and version you ran it with, e.g. sherpa-onnx 1.12.8.
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256 checksum
+      description: The output of `sha256sum <file>` if you can compute it. If not, a maintainer will.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Known limitations, quality notes, related models.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the registry and this model is not listed, or its listing is wrong.
+          required: true

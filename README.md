@@ -19,6 +19,7 @@ for every wrapper to consume.
 | `overrides.py` | Curated per-developer / per-model metadata (licenses, voice names, deprecation flags). |
 | `ours.py` | Curated AACTools-trained artifacts (patched piper teachers, floravox student fleet, patched MMS set, phoneme pocket-tts) merged into every regeneration. |
 | `validate.py` | Validates `models.json` against the schema + uniqueness + plausibility checks. |
+| `site/` | The [model browser](https://aactools.github.io/sherpa-onnx-tts-models/) — a static GitHub Pages page that reads `models.json`. |
 
 A full refresh is two HTTP fetches (one GitHub release + one Hugging Face JSON)
 and takes a few seconds — **no model files are downloaded**.
@@ -155,6 +156,43 @@ expected = urllib.request.urlopen(f"{base}/models.json.sha256").read().strip().d
 assert hashlib.sha256(data).hexdigest() == expected, "checksum mismatch"
 registry = json.loads(data)
 ```
+
+## Model browser
+
+[**aactools.github.io/sherpa-onnx-tts-models**](https://aactools.github.io/sherpa-onnx-tts-models/)
+is a static browser for the registry: search by model id, voice name or
+language; filter by language, model family (`model_type`) and reported
+license; and open any model on a shareable link (`#/model/<id>` — previous
+ids from `aliases` resolve too). Each model page shows the upstream model
+card, reported license, archive size and SHA-256, and links every archive to
+its original host. The site hosts no model files.
+
+It lives in [`site/`](./site) — plain HTML, CSS and JavaScript, no build
+step or dependencies. The page fetches `models.json` at runtime, and
+[`pages.yml`](./.github/workflows/pages.yml) copies the committed registry
+next to it on every deploy, so the site always shows the registry **from the
+same commit** and tracks `main`. The footer names that commit; anything that
+needs a pinned registry should still use a [release](#releases).
+
+```bash
+make site-preview   # assembles .site/ and serves it on http://localhost:8000
+```
+
+Models tagged `floravox` are still in testing, so the browser leaves them
+out of its listings, filters and counts. Append `?floravox=1` to the site URL
+to include them; direct links to those models (`#/model/<id>`) open either
+way. `models.json` is unaffected.
+
+### Suggesting a model
+
+The site's "Suggest a model" link opens the
+[`model-suggestion`](./.github/ISSUE_TEMPLATE/model-suggestion.yml) issue
+form. It asks for the upstream model card, the exact artifact URL and
+version, the language, the model format and engine, the license and training
+provenance, plus a checksum, sample rate, speaker count and a known working
+runtime where available. Submissions are reviewed by a maintainer before they
+reach `models.json`: a model already on the `tts-models` release is corrected
+through `overrides.py`, anything else is added as a curated entry.
 
 ## Curating metadata
 
