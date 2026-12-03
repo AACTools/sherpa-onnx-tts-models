@@ -1,0 +1,72 @@
+name: Pages
+
+# Publishes the model browser (site/) as a GitHub Pages site.
+#
+# The page has no build step — it fetches ./models.json in the browser. The
+# workflow copies the committed registry next to it, so the site always shows
+# models.json from the same commit as the page itself, and stamps that commit
+# into meta.json for the footer.
+#
+# Pull requests only assemble the site (catches a broken workflow or script);
+# pushes to main and manual runs also deploy.
+#
+# One-time setup: Settings → Pages → Source must be set to "GitHub Actions"
+# — the deploy job fails until it is.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "site/**"
+      - "models.json"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Syntax-check the browser script
+        run: node --check site/site.js
+
+      - name: Assemble the site
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp site/index.html site/site.css site/site.js _site/
+          cp models.json _site/models.json
+          # Bust browser caches (Pages serves ~10 min max-age) so a new page
+          # never pairs with a stale script or stylesheet.
+          short="${GITHUB_SHA::7}"
+          sed -i "s#\./site\.\(js\|css\)#./site.\1?v=${short}#g" _site/index.html
+          printf '{"commit":"%s","built_at":"%s"}\n' \
+            "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > _site/meta.json
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5

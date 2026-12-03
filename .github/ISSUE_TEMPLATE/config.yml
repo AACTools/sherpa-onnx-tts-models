@@ -1,0 +1,5 @@
+# Issue forms live in this directory. Adding a form hides GitHub's
+# "Open a blank issue" option unless it is explicitly re-enabled here —
+# keep it, so registry bug reports and everything else the forms don't
+# cover still have a home.
+blank_issues_enabled: true

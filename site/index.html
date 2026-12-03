@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model browser · sherpa-onnx TTS models</title>
+  <meta name="description" content="Browse the sherpa-onnx TTS model registry by language, model family and reported license.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230969da'/%3E%3Cpath d='M8 10h16v11H14l-5 4v-4H8z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <p class="eyebrow">sherpa-onnx-tts-models registry</p>
+    <h1><a href="./">Offline TTS model browser</a></h1>
+    <p class="lede">Search the registry of on-device text-to-speech voices by language, model family and reported license. Every archive is linked to its original host.</p>
+    <nav class="site-nav" aria-label="Registry">
+      <a href="https://github.com/AACTools/sherpa-onnx-tts-models">Registry on GitHub</a>
+      <a class="button" href="https://github.com/AACTools/sherpa-onnx-tts-models/issues/new?template=model-suggestion.yml">Suggest a model</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript>
+      <div class="panel">
+        <p><strong>The model browser needs JavaScript to search the registry.</strong> You can still read the registry directly:</p>
+        <ul>
+          <li><a href="./models.json">models.json</a> — every entry, as served with this page</li>
+          <li><a href="https://github.com/AACTools/sherpa-onnx-tts-models/releases">Versioned releases</a> — checksummed copies you can pin</li>
+        </ul>
+      </div>
+    </noscript>
+
+    <div id="status" class="status" role="status" aria-live="polite">Loading the registry…</div>
+    <p id="notice" class="visually-hidden" role="status" aria-live="polite"></p>
+
+    <section id="list-view" aria-label="Models" hidden>
+      <form id="filters" class="filters" role="search" aria-label="Filter models">
+        <div class="field field--wide">
+          <label for="q">Search</label>
+          <input type="search" id="q" name="q" placeholder="Model id, voice or language"
+                 autocomplete="off" spellcheck="false" aria-describedby="search-hint">
+          <p id="search-hint" class="hint">Matches ids, former ids, voice names and language names. Press / to focus; separate terms with a space to narrow.</p>
+        </div>
+        <div class="field">
+          <label for="lang">Language</label>
+          <select id="lang" name="lang"><option value="">All languages</option></select>
+        </div>
+        <div class="field">
+          <label for="family">Model family</label>
+          <select id="family" name="family"><option value="">All families</option></select>
+        </div>
+        <div class="field">
+          <label for="license">Reported license</label>
+          <select id="license" name="license"><option value="">All licenses</option></select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select id="sort" name="sort">
+            <option value="language">Language</option>
+            <option value="id">Model id (A–Z)</option>
+            <option value="size">Size (smallest first)</option>
+            <option value="family">Model family</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <p id="result-count" class="toolbar__count">—</p>
+        <div class="toolbar__actions">
+          <label class="toolbar__check" id="show-hidden-wrap" hidden>
+            <input type="checkbox" id="show-hidden"> Show floravox models
+          </label>
+          <button id="reset" type="button" hidden>Clear filters</button>
+          <label for="page-size" class="toolbar__size">Per page
+            <select id="page-size">
+              <option>25</option>
+              <option selected>50</option>
+              <option>100</option>
+              <option>250</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <h2 class="visually-hidden">Results</h2>
+      <ol id="results" class="results"></ol>
+
+      <nav id="pager" class="pager" aria-label="Result pages" hidden>
+        <button id="page-prev" type="button">Previous</button>
+        <span id="page-info"></span>
+        <button id="page-next" type="button">Next</button>
+      </nav>
+    </section>
+
+    <section id="detail-view" aria-label="Model details" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <p id="registry-meta">Registry metadata is released under Apache-2.0. License and checksum details are reported by the registry and are best-effort — check the linked source before relying on them.</p>
+    <p>This site hosts no model files. Archives are downloaded from their original hosts and are governed by their own licenses.</p>
+  </footer>
+</body>
+</html>
