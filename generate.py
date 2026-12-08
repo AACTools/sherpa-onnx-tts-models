@@ -214,7 +214,7 @@ def parse_asset(asset: dict) -> dict | None:
     lang_pairs = overrides.fix_language(filename, lang_pairs)
     langs = [language_data(code, region) for code, region in lang_pairs]
 
-    sample_rate = _sample_rate(developer, model_type)
+    sample_rate = _sample_rate(developer, model_type, quality)
 
     model_id = _model_id(developer, lang_pairs, name, quality, quant)
 
@@ -326,9 +326,14 @@ def _kokoro_variant(segments: list[str], filename: str) -> str:
     return "-".join(kept) if kept else "unknown"
 
 
-def _sample_rate(developer: str, model_type: str) -> int:
+def _sample_rate(developer: str, model_type: str, quality: str = "") -> int:
     if developer == "piper":
-        return 22050
+        # Piper's rate tracks quality, not a single family value:
+        # the x_low/low voices (e.g. en_US-amy-low, nl_BE-rdh-x_low)
+        # are 16 kHz models, medium/high are 22.05 kHz. Listing every
+        # piper voice at 22050 made consumers declare 22050 for 16 kHz
+        # models — audio played 1.38x fast (chipmunk pitch shift).
+        return 22050 if quality in ("medium", "high") else 16000
     if model_type == "kokoro":
         return 24000
     if model_type == "supertonic":
