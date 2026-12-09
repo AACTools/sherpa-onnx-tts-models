@@ -194,6 +194,12 @@ FILENAME_META: dict[str, dict] = {
     "vits-piper-en_US-l2arctic-medium": {"num_speakers": 24},
     "vits-piper-en_US-libritts-high": {"num_speakers": 904},
     "vits-piper-en_US-libritts_r-medium": {"num_speakers": 904},
+    # Piper voices whose filename quality doesn't parse (model1/2/3):
+    # verified 2026-12-09 — each archive's onnx.json says 44100 Hz
+    # (they were mislisted at 22050, then 16000 by #15's fallback).
+    "vits-piper-fr_FR-tjiho-model1": {"sample_rate": 44100},
+    "vits-piper-fr_FR-tjiho-model2": {"sample_rate": 44100},
+    "vits-piper-fr_FR-tjiho-model3": {"sample_rate": 44100},
     "kokoro-en-v0_19": {"num_speakers": 11},
     "kokoro-int8-en-v0_19": {"num_speakers": 11},
     "kokoro-multi-lang-v1_1": {"num_speakers": 103},

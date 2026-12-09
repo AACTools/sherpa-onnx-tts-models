@@ -330,10 +330,15 @@ def _sample_rate(developer: str, model_type: str, quality: str = "") -> int:
     if developer == "piper":
         # Piper's rate tracks quality, not a single family value:
         # the x_low/low voices (e.g. en_US-amy-low, nl_BE-rdh-x_low)
-        # are 16 kHz models, medium/high are 22.05 kHz. Listing every
+        # are 16 kHz models; everything else is 22.05 kHz. Listing every
         # piper voice at 22050 made consumers declare 22050 for 16 kHz
         # models — audio played 1.38x fast (chipmunk pitch shift).
-        return 22050 if quality in ("medium", "high") else 16000
+        # Only low/x_low are 16 kHz: voices whose filename quality doesn't
+        # parse (unknown, model1, amy, …) must keep the 22050 default —
+        # verified 2026-12-09 against each archive's onnx.json (GLaDOS
+        # per the sherpa-onnx docs table). Per-voice exceptions that are
+        # neither (tjiho: 44100) live in overrides.FILENAME_META.
+        return 16000 if quality in ("low", "x_low") else 22050
     if model_type == "kokoro":
         return 24000
     if model_type == "supertonic":
