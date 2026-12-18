@@ -37,6 +37,10 @@ pub struct ModelLanguage {
     /// Country/region code (may be empty).
     #[serde(default)]
     pub country: String,
+    /// ISO 639-1 two-letter code, when `lang_code` is a 639-3 code
+    /// that has one (MMS entries; absent for 639-1-coded languages).
+    #[serde(default)]
+    pub iso1: Option<String>,
 }
 
 /// One registry entry (one model).

@@ -61,6 +61,44 @@ OUTPUT = HERE / "models.json"
 LANG_SEGMENT_FALLBACK = re.compile(r"^[a-z]{2}(_[a-zA-Z]{2})?$")
 ISO_PATTERN = re.compile(r"^[a-zA-Z0-9]{1,8}$")
 
+# ISO 639-3 → ISO 639-1 for the 184 codes that have a two-letter form
+# (generated from iso-codes' iso_639-3 table; embedded so generation
+# stays reproducible without system data). Consumers get `iso1` on
+# language entries whose lang_code is a 639-3 code (#207).
+ISO1_BY_ISO3: dict[str, str] = {
+    "aar": "aa", "abk": "ab", "afr": "af", "aka": "ak", "amh": "am", "ara": "ar",
+    "arg": "an", "asm": "as", "ava": "av", "ave": "ae", "aym": "ay", "aze": "az",
+    "bak": "ba", "bam": "bm", "bel": "be", "ben": "bn", "bis": "bi", "bod": "bo",
+    "bos": "bs", "bre": "br", "bul": "bg", "cat": "ca", "ces": "cs", "cha": "ch",
+    "che": "ce", "chu": "cu", "chv": "cv", "cor": "kw", "cos": "co", "cre": "cr",
+    "cym": "cy", "dan": "da", "deu": "de", "div": "dv", "dzo": "dz", "ell": "el",
+    "eng": "en", "epo": "eo", "est": "et", "eus": "eu", "ewe": "ee", "fao": "fo",
+    "fas": "fa", "fij": "fj", "fin": "fi", "fra": "fr", "fry": "fy", "ful": "ff",
+    "gla": "gd", "gle": "ga", "glg": "gl", "glv": "gv", "grn": "gn", "guj": "gu",
+    "hat": "ht", "hau": "ha", "hbs": "sh", "heb": "he", "her": "hz", "hin": "hi",
+    "hmo": "ho", "hrv": "hr", "hun": "hu", "hye": "hy", "ibo": "ig", "ido": "io",
+    "iii": "ii", "iku": "iu", "ile": "ie", "ina": "ia", "ind": "id", "ipk": "ik",
+    "isl": "is", "ita": "it", "jav": "jv", "jpn": "ja", "kal": "kl", "kan": "kn",
+    "kas": "ks", "kat": "ka", "kau": "kr", "kaz": "kk", "khm": "km", "kik": "ki",
+    "kin": "rw", "kir": "ky", "kom": "kv", "kon": "kg", "kor": "ko", "kua": "kj",
+    "kur": "ku", "lao": "lo", "lat": "la", "lav": "lv", "lim": "li", "lin": "ln",
+    "lit": "lt", "ltz": "lb", "lub": "lu", "lug": "lg", "mah": "mh", "mal": "ml",
+    "mar": "mr", "mkd": "mk", "mlg": "mg", "mlt": "mt", "mon": "mn", "mri": "mi",
+    "msa": "ms", "mya": "my", "nau": "na", "nav": "nv", "nbl": "nr", "nde": "nd",
+    "ndo": "ng", "nep": "ne", "nld": "nl", "nno": "nn", "nob": "nb", "nor": "no",
+    "nya": "ny", "oci": "oc", "oji": "oj", "ori": "or", "orm": "om", "oss": "os",
+    "pan": "pa", "pli": "pi", "pol": "pl", "por": "pt", "pus": "ps", "que": "qu",
+    "roh": "rm", "ron": "ro", "run": "rn", "rus": "ru", "sag": "sg", "san": "sa",
+    "sin": "si", "slk": "sk", "slv": "sl", "sme": "se", "smo": "sm", "sna": "sn",
+    "snd": "sd", "som": "so", "sot": "st", "spa": "es", "sqi": "sq", "srd": "sc",
+    "srp": "sr", "ssw": "ss", "sun": "su", "swa": "sw", "swe": "sv", "tah": "ty",
+    "tam": "ta", "tat": "tt", "tel": "te", "tgk": "tg", "tgl": "tl", "tha": "th",
+    "tir": "ti", "ton": "to", "tsn": "tn", "tso": "ts", "tuk": "tk", "tur": "tr",
+    "twi": "tw", "uig": "ug", "ukr": "uk", "urd": "ur", "uzb": "uz", "ven": "ve",
+    "vie": "vi", "vol": "vo", "wln": "wa", "wol": "wo", "xho": "xh", "yid": "yi",
+    "yor": "yo", "zha": "za", "zho": "zh", "zul": "zu",
+}
+
 # The set of model types sherpa-onnx's ``OfflineTtsModelConfig`` understands.
 # Anything else in the release is skipped (ASR models, vocoders, espeak data…).
 KNOWN_MODEL_TYPES = {"vits", "matcha", "kokoro", "kitten", "supertonic", "zipvoice", "pocket"}
@@ -74,31 +112,49 @@ QUANT_TAGS = {"int8", "fp16", "fp32"}
 # Language helpers (ported from tts-wrapper/createindex.py)
 # ---------------------------------------------------------------------------
 
+def _base_lang_code(lang_code: str) -> str:
+    """Strip MMS script/dialect suffixes (``kmr-script_latin`` -> ``kmr``).
+
+    The MMS set keys script/dialect variants by appending
+    ``-script_<x>`` / ``-dialect_<x>`` to the ISO code; the language
+    itself is the base code (``cac-dialect_sansebastiáncoatán`` ->
+    ``cac`` even though the full string is non-ASCII).
+    """
+    return re.split(r"[_\-](?:script|dialect)[_\-]", lang_code or "", maxsplit=1)[0]
+
+
 def language_data(lang_code: str, region: str) -> dict[str, str]:
     """Resolve a 2-/3-letter code to ``{lang_code, language_name, country}``.
 
     Uses ``langcodes`` for the human name and a best-effort region. Bad /
     non-ASCII codes come back as ``"unknown"`` so they're visible rather than
-    silently dropped.
+    silently dropped. Script/dialect suffixes are stripped to the base
+    code first (#207: 67 MMS variants previously landed as "unknown").
+    639-3 codes with a two-letter form also carry ``iso1``.
     """
+    base = _base_lang_code(lang_code)
     if (
-        not lang_code
-        or lang_code == "unknown"
-        or not lang_code.isascii()
-        or not ISO_PATTERN.match(lang_code)
+        not base
+        or base == "unknown"
+        or not base.isascii()
+        or not ISO_PATTERN.match(base)
     ):
         return {"lang_code": "unknown", "language_name": "Unknown", "country": region or "Unknown"}
 
     try:
-        info = langcodes.get(lang_code)
+        info = langcodes.get(base)
         country = region if region and region != "Unknown" else (info.maximize().region or "Unknown")
-        return {
-            "lang_code": lang_code,
+        out = {
+            "lang_code": base,
             "language_name": info.language_name() or "Unknown",
             "country": country,
         }
     except LookupError:
-        return {"lang_code": lang_code, "language_name": "Unknown", "country": region or "Unknown"}
+        out = {"lang_code": base, "language_name": "Unknown", "country": region or "Unknown"}
+    iso1 = ISO1_BY_ISO3.get(base) if len(base) == 3 else None
+    if iso1:
+        out["iso1"] = iso1
+    return out
 
 
 def extract_languages(url: str, model_type: str, developer: str) -> list[tuple[str, str]]:
@@ -629,6 +685,27 @@ def fetch_github_models() -> dict[str, dict]:
     return models
 
 
+def _mms_sizes() -> dict[str, int]:
+    """Per-language download bytes (model.onnx + tokens.txt) from the HF repo.
+
+    Best-effort: on fetch failure entries keep filesize_mb 0.0 and the
+    anomaly is logged (generation must not die over a size lookup).
+    """
+    url = "https://huggingface.co/api/models/willwade/mms-tts-multilingual-models-onnx?blobs=true"
+    try:
+        resp = requests.get(url, timeout=60)
+        resp.raise_for_status()
+    except requests.RequestException as e:
+        logger.warning("MMS size fetch failed (%s) — filesize_mb stays 0", e)
+        return {}
+    sizes: dict[str, int] = {}
+    for sib in resp.json().get("siblings", []):
+        parts = sib.get("rfilename", "").split("/")
+        if len(parts) == 2 and parts[1] in ("model.onnx", "tokens.txt"):
+            sizes[parts[0]] = sizes.get(parts[0], 0) + int(sib.get("size") or 0)
+    return sizes
+
+
 def fetch_mms_models() -> dict[str, dict]:
     """Meta MMS multilingual set — lives on Hugging Face, not the GH release."""
     src = "https://huggingface.co/willwade/mms-tts-multilingual-models-onnx/raw/main/languages-supported.json"
@@ -637,6 +714,7 @@ def fetch_mms_models() -> dict[str, dict]:
     resp.raise_for_status()
     rows = resp.json()
 
+    sizes = _mms_sizes()
     models: dict[str, dict] = {}
     skipped = 0
     for row in rows:
@@ -664,7 +742,9 @@ def fetch_mms_models() -> dict[str, dict]:
             "num_speakers": 1,
             "url": raw_url,
             "compression": False,
-            "filesize_mb": 0.0,
+            # model.onnx + tokens.txt bytes (the pair the installer
+            # downloads), MiB like the sherpa-archive entries
+            "filesize_mb": round(sizes[iso] / (1024 * 1024), 2) if iso in sizes else 0.0,
         }
         _enrich(entry)
         models[model_id] = entry

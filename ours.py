@@ -16,7 +16,33 @@ Sources of truth:
 
 from __future__ import annotations
 
+import requests
+
 PP = "https://huggingface.co/willwade/piper-voices-patched/resolve/main"
+
+_PP_SIZES: dict[str, int] | None = None
+
+
+def _pp_sizes() -> dict[str, int]:
+    """HF file sizes (bytes) for willwade/piper-voices-patched, fetched once."""
+    global _PP_SIZES
+    if _PP_SIZES is None:
+        resp = requests.get(
+            "https://huggingface.co/api/models/willwade/piper-voices-patched?blobs=true",
+            timeout=60,
+        )
+        resp.raise_for_status()
+        _PP_SIZES = {
+            s["rfilename"]: int(s.get("size") or 0)
+            for s in resp.json().get("siblings", [])
+        }
+    return _PP_SIZES
+
+
+def _filesize_mb(*paths: str) -> float:
+    """Summed MiB for repo-relative paths (#207: students shipped size-less)."""
+    sizes = _pp_sizes()
+    return round(sum(sizes[p] for p in paths) / (1024 * 1024), 2)
 MMS = "https://huggingface.co/willwade/mms-tts-multilingual-models-onnx"
 PK = "https://huggingface.co/willwade/pocket-tts-en-phonemes-24l/resolve/main/onnx"
 
@@ -67,6 +93,7 @@ def our_models() -> dict[str, dict]:
             "num_speakers": 1,
             "url": f"{PP}/{stem}.onnx",
             "compression": False,
+            "filesize_mb": _filesize_mb(f"{stem}.onnx"),
             "description": "Piper voice re-exported with the floravox durations-output tap (enables measured word timings); pairs with students/* in the same repo",
             "license": "MIT",
             "license_url": "https://github.com/rhasspy/piper",
@@ -94,6 +121,9 @@ def our_models() -> dict[str, dict]:
             "num_speakers": 1,
             "url": f"{PP}/students/fleet-{voice}-acoustic.onnx",
             "compression": False,
+            "filesize_mb": _filesize_mb(
+                *(f"students/fleet-{voice}-{part}.onnx" for part in ("acoustic", "decoder", "duration"))
+            ),
             "description": f"floravox student voice '{voice}': acoustic+decoder+duration ONNX triple distilled from the patched piper teacher; v2 warm-started decoders, ASR-verbatim, ear-approved",
             "license": "MIT",
             "license_url": "https://github.com/rhasspy/piper",
@@ -117,6 +147,7 @@ def our_models() -> dict[str, dict]:
             "num_speakers": 1,
             "url": f"{PP}/students/{stem}-{parts[0]}.onnx",
             "compression": False,
+            "filesize_mb": _filesize_mb(*(f"students/{stem}-{part}.onnx" for part in parts)),
             "description": f"floravox student ({desc})",
             "license": "MIT",
             "engines": "floravox",

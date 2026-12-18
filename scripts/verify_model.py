@@ -388,6 +388,15 @@ def main() -> int:
         print(f"error: '{args.model_id}' is not in the registry", file=sys.stderr)
         return 2
 
+    if entry["model_type"] == "floravox-student":
+        # Student triples (acoustic+decoder+duration) run on the
+        # wrapper's floravox engine, not sherpa-onnx — there is
+        # nothing for this script to synthesize. (Previously this
+        # fell into the .tar.bz2 download branch and died trying to
+        # extract a raw .onnx as an archive.)
+        print("  skipping: floravox-student voices are not sherpa-onnx models")
+        return 0
+
     cache_dir = Path(args.cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
 
