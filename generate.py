@@ -274,13 +274,32 @@ def parse_asset(asset: dict) -> dict | None:
 
     model_id = _model_id(developer, lang_pairs, name, quality, quant)
 
+    # Dataset labels are not voice names: a voice whose parsed "name"
+    # is really its training corpus (google/cv/ljspeech/...) ships
+    # with an empty name (consumers fall back to the id) and the
+    # label carried in the description instead (#210). The id is
+    # already derived from the unblanked name above, so it is stable.
+    dataset_label = name if name in DATASET_LABELS else None
+    display_name = "" if dataset_label else name
+    # Junk quality segments fold back into the display name (the id
+    # above already used the positional parse, so ids do not move):
+    # mimic3-fi_FI-harri-tapani → name "harri tapani", quality unknown.
+    display_quality = quality
+    if (
+        not dataset_label
+        and quality != "unknown"
+        and quality not in KNOWN_QUALITIES
+    ):
+        display_name = f"{name} {quality}"
+        display_quality = "unknown"
+
     entry: dict[str, Any] = {
         "id": model_id,
         "model_type": model_type,
         "developer": developer,
-        "name": name,
+        "name": display_name,
         "language": langs,
-        "quality": quality,
+        "quality": display_quality,
         "quantization": quant,
         "sample_rate": sample_rate,
         "num_speakers": 1,
@@ -288,6 +307,9 @@ def parse_asset(asset: dict) -> dict | None:
         "compression": True,
         "filesize_mb": round(asset["size"] / (1024 * 1024), 2),
     }
+
+    if dataset_label:
+        entry["_dataset_label"] = dataset_label
 
     # Curated per-filename facts (speaker counts, sample rates, voice names)
     # that can't be derived from the filename at all.
@@ -352,6 +374,31 @@ def _classify(parts: list[str], stem: str) -> tuple[str | None, str, str, str]:
     # Strip ``*_`` prefixes sherpa-onnx sometimes appends to quality.
     quality = re.sub(r".*?_", "", quality)
     return model_type, developer, name, quality
+
+
+# The only trailing segments that are a quality/size tag rather than
+# part of the voice's name. Anything else in the quality slot is a
+# name continuation that landed in `quality` by position alone
+# (mimic3-fi_FI-harri-tapani → quality "tapani"); the display fold
+# at entry build moves it back into the name without touching the id
+# (ids are derived from the positional parse above and are stable).
+KNOWN_QUALITIES = {"x_low", "low", "medium", "high"}
+
+# Parsed "names" that are really training-corpus labels, not voices
+# a person recognizes (#210: eight voices were named "google").
+# These ship with an empty name (consumers fall back to the id);
+# the label moves to the description.
+DATASET_LABELS = {
+    "google",
+    "cv",
+    "css10",
+    "custom_female",
+    "ljspeech",
+    "m",
+    "multi_low",
+    "v0_19",
+    "multi-lang",
+}
 
 
 # A 2-letter language code optionally followed by ``_RR`` region, e.g. ``en`` / ``zh_en``.
@@ -474,6 +521,11 @@ def _enrich(entry: dict) -> None:
     else:
         source = f"{_pretty_developer(developer)} {model_type}"
     entry["description"] = f"{source} TTS — {lang_part}{speaker_part}{quality_part}"
+    # Dataset-labelled voices (#210): the corpus label lives in the
+    # description since `name` is empty (consumers fall back to id).
+    dataset_label = entry.pop("_dataset_label", None)
+    if dataset_label:
+        entry["description"] += f" (dataset: {dataset_label})"
 
     # --- license -----------------------------------------------------------
     entry.update(overrides.resolve_license(developer, model_type))
