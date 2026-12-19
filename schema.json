@@ -58,7 +58,7 @@
     },
     "name": {
       "type": "string",
-      "description": "Model variant name as parsed from the release filename (e.g. 'amy', 'v0_19', 'supertonic-3-int8')."
+      "description": "Model variant name as parsed from the release filename (e.g. 'amy', 'supertonic-3-int8'). Empty when the parsed segment is a training-corpus label rather than a voice name (google/cv/ljspeech/...); the label is carried in `description` and consumers should fall back to `id`."
     },
     "description": {
       "type": "string",

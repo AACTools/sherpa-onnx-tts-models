@@ -37,7 +37,7 @@
     "id": "coqui-bg-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "bg",
@@ -52,7 +52,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-bg-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.94,
-    "description": "Coqui vits TTS — Bulgarian",
+    "description": "Coqui vits TTS — Bulgarian (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -71,7 +71,7 @@
     "id": "coqui-bn-custom_female",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "custom_female",
+    "name": "",
     "language": [
       {
         "lang_code": "bn",
@@ -86,7 +86,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-bn-custom_female.tar.bz2",
     "compression": true,
     "filesize_mb": 103.05,
-    "description": "Coqui vits TTS — Bangla",
+    "description": "Coqui vits TTS — Bangla (dataset: custom_female)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -105,7 +105,7 @@
     "id": "coqui-cs-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "cs",
@@ -120,7 +120,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-cs-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.96,
-    "description": "Coqui vits TTS — Czech",
+    "description": "Coqui vits TTS — Czech (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -139,7 +139,7 @@
     "id": "coqui-da-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "da",
@@ -154,7 +154,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-da-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.96,
-    "description": "Coqui vits TTS — Danish",
+    "description": "Coqui vits TTS — Danish (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -173,7 +173,7 @@
     "id": "coqui-de-css10",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "css10",
+    "name": "",
     "language": [
       {
         "lang_code": "de",
@@ -188,7 +188,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-de-css10.tar.bz2",
     "compression": true,
     "filesize_mb": 64.0,
-    "description": "Coqui vits TTS — German",
+    "description": "Coqui vits TTS — German (dataset: css10)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -207,7 +207,7 @@
     "id": "coqui-en-ljspeech",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "ljspeech",
+    "name": "",
     "language": [
       {
         "lang_code": "en",
@@ -222,7 +222,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-en-ljspeech.tar.bz2",
     "compression": true,
     "filesize_mb": 110.07,
-    "description": "Coqui vits TTS — English",
+    "description": "Coqui vits TTS — English (dataset: ljspeech)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -241,7 +241,7 @@
     "id": "coqui-en-ljspeech-neon",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "ljspeech",
+    "name": "",
     "language": [
       {
         "lang_code": "en",
@@ -256,7 +256,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-en-ljspeech-neon.tar.bz2",
     "compression": true,
     "filesize_mb": 110.07,
-    "description": "Coqui vits TTS — English (neon)",
+    "description": "Coqui vits TTS — English (neon) (dataset: ljspeech)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -310,7 +310,7 @@
     "id": "coqui-es-css10",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "css10",
+    "name": "",
     "language": [
       {
         "lang_code": "es",
@@ -325,7 +325,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-es-css10.tar.bz2",
     "compression": true,
     "filesize_mb": 63.98,
-    "description": "Coqui vits TTS — Spanish",
+    "description": "Coqui vits TTS — Spanish (dataset: css10)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -344,7 +344,7 @@
     "id": "coqui-et-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "et",
@@ -359,7 +359,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-et-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.96,
-    "description": "Coqui vits TTS — Estonian",
+    "description": "Coqui vits TTS — Estonian (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -378,7 +378,7 @@
     "id": "coqui-fi-css10",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "css10",
+    "name": "",
     "language": [
       {
         "lang_code": "fi",
@@ -393,7 +393,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-fi-css10.tar.bz2",
     "compression": true,
     "filesize_mb": 63.99,
-    "description": "Coqui vits TTS — Finnish",
+    "description": "Coqui vits TTS — Finnish (dataset: css10)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -412,7 +412,7 @@
     "id": "coqui-fr-css10",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "css10",
+    "name": "",
     "language": [
       {
         "lang_code": "fr",
@@ -427,7 +427,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-fr-css10.tar.bz2",
     "compression": true,
     "filesize_mb": 63.94,
-    "description": "Coqui vits TTS — French",
+    "description": "Coqui vits TTS — French (dataset: css10)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -446,7 +446,7 @@
     "id": "coqui-ga-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "ga",
@@ -461,7 +461,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-ga-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.94,
-    "description": "Coqui vits TTS — Irish",
+    "description": "Coqui vits TTS — Irish (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -480,7 +480,7 @@
     "id": "coqui-hr-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "hr",
@@ -495,7 +495,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-hr-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.96,
-    "description": "Coqui vits TTS — Croatian",
+    "description": "Coqui vits TTS — Croatian (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -514,7 +514,7 @@
     "id": "coqui-lt-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "lt",
@@ -529,7 +529,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-lt-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.95,
-    "description": "Coqui vits TTS — Lithuanian",
+    "description": "Coqui vits TTS — Lithuanian (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -548,7 +548,7 @@
     "id": "coqui-lv-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "lv",
@@ -563,7 +563,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-lv-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.95,
-    "description": "Coqui vits TTS — Latvian",
+    "description": "Coqui vits TTS — Latvian (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -582,7 +582,7 @@
     "id": "coqui-mt-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "mt",
@@ -597,7 +597,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-mt-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.96,
-    "description": "Coqui vits TTS — Maltese",
+    "description": "Coqui vits TTS — Maltese (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -616,7 +616,7 @@
     "id": "coqui-nl-css10",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "css10",
+    "name": "",
     "language": [
       {
         "lang_code": "nl",
@@ -631,7 +631,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-nl-css10.tar.bz2",
     "compression": true,
     "filesize_mb": 64.01,
-    "description": "Coqui vits TTS — Dutch",
+    "description": "Coqui vits TTS — Dutch (dataset: css10)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -684,7 +684,7 @@
     "id": "coqui-pt-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "pt",
@@ -699,7 +699,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-pt-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.94,
-    "description": "Coqui vits TTS — Portuguese",
+    "description": "Coqui vits TTS — Portuguese (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -718,7 +718,7 @@
     "id": "coqui-ro-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "ro",
@@ -733,7 +733,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-ro-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.96,
-    "description": "Coqui vits TTS — Romanian",
+    "description": "Coqui vits TTS — Romanian (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -752,7 +752,7 @@
     "id": "coqui-sk-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "sk",
@@ -767,7 +767,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-sk-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.96,
-    "description": "Coqui vits TTS — Slovak",
+    "description": "Coqui vits TTS — Slovak (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -786,7 +786,7 @@
     "id": "coqui-sl-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "sl",
@@ -801,7 +801,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-sl-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.94,
-    "description": "Coqui vits TTS — Slovenian",
+    "description": "Coqui vits TTS — Slovenian (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -820,7 +820,7 @@
     "id": "coqui-sv-cv",
     "model_type": "vits",
     "developer": "coqui",
-    "name": "cv",
+    "name": "",
     "language": [
       {
         "lang_code": "sv",
@@ -835,7 +835,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-coqui-sv-cv.tar.bz2",
     "compression": true,
     "filesize_mb": 63.96,
-    "description": "Coqui vits TTS — Swedish",
+    "description": "Coqui vits TTS — Swedish (dataset: cv)",
     "license": "CC-BY-4.0",
     "license_url": "https://github.com/coqui-ai/TTS/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -923,7 +923,7 @@
     "id": "icefall-en-ljspeech",
     "model_type": "matcha",
     "developer": "icefall",
-    "name": "ljspeech",
+    "name": "",
     "language": [
       {
         "lang_code": "en",
@@ -939,7 +939,7 @@
     "compression": true,
     "filesize_mb": 73.18,
     "sha256": "717def62b56028ff489cbc84c769b177c861467ee79684982901a784d539260c",
-    "description": "Icefall matcha TTS — English",
+    "description": "Icefall matcha TTS — English (dataset: ljspeech)",
     "license": "Apache-2.0",
     "license_url": "https://github.com/k2-fsa/icefall/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.8.0",
@@ -965,7 +965,7 @@
     "id": "icefall-en-ljspeech-low",
     "model_type": "vits",
     "developer": "icefall",
-    "name": "ljspeech",
+    "name": "",
     "language": [
       {
         "lang_code": "en",
@@ -981,7 +981,7 @@
     "compression": true,
     "filesize_mb": 30.22,
     "sha256": "721dda710cfd0a7158d55676e3f64b020cf7b89731910814afe44871ca547919",
-    "description": "Icefall vits TTS — English (low)",
+    "description": "Icefall vits TTS — English (low) (dataset: ljspeech)",
     "license": "Apache-2.0",
     "license_url": "https://github.com/k2-fsa/icefall/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -999,7 +999,7 @@
     "id": "icefall-en-ljspeech-medium",
     "model_type": "vits",
     "developer": "icefall",
-    "name": "ljspeech",
+    "name": "",
     "language": [
       {
         "lang_code": "en",
@@ -1015,7 +1015,7 @@
     "compression": true,
     "filesize_mb": 70.08,
     "sha256": "304cbfc2060b3f1eb9aa1b80602758a7622e8ea6c23d447dcefef08a5624f09e",
-    "description": "Icefall vits TTS — English (medium)",
+    "description": "Icefall vits TTS — English (medium) (dataset: ljspeech)",
     "license": "Apache-2.0",
     "license_url": "https://github.com/k2-fsa/icefall/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -1158,7 +1158,7 @@
     "id": "inflect-en-micro-v2",
     "model_type": "vits",
     "developer": "inflect",
-    "name": "micro",
+    "name": "micro v2",
     "language": [
       {
         "lang_code": "en",
@@ -1166,7 +1166,7 @@
         "country": "US"
       }
     ],
-    "quality": "v2",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 16000,
     "num_speakers": 1,
@@ -1174,7 +1174,7 @@
     "compression": true,
     "filesize_mb": 40.97,
     "sha256": "ed3c594d9c49b6c64ffe27f4b368ea8a700bcc27ff80610771408ee81cd96574",
-    "description": "Inflect vits TTS — English (v2)",
+    "description": "Inflect vits TTS — English",
     "license": "Apache-2.0",
     "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -1192,7 +1192,7 @@
     "id": "inflect-en-nano-v2",
     "model_type": "vits",
     "developer": "inflect",
-    "name": "nano",
+    "name": "nano v2",
     "language": [
       {
         "lang_code": "en",
@@ -1200,7 +1200,7 @@
         "country": "US"
       }
     ],
-    "quality": "v2",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 16000,
     "num_speakers": 1,
@@ -1208,7 +1208,7 @@
     "compression": true,
     "filesize_mb": 21.39,
     "sha256": "9a6b1188b5f3be8813e0552056328495b4e88ffd1ef18ff837272bde7b3bc136",
-    "description": "Inflect vits TTS — English (v2)",
+    "description": "Inflect vits TTS — English",
     "license": "Apache-2.0",
     "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -1275,7 +1275,7 @@
     "id": "kokoro-en-v0_19",
     "model_type": "kokoro",
     "developer": "kokoro",
-    "name": "v0_19",
+    "name": "",
     "language": [
       {
         "lang_code": "en",
@@ -1291,7 +1291,7 @@
     "compression": true,
     "filesize_mb": 304.82,
     "sha256": "912804855a04745fa77a30be545b3f9a5d15c4d66db00b88cbcd4921df605ac7",
-    "description": "Kokoro TTS — English, 11 voices",
+    "description": "Kokoro TTS — English, 11 voices (dataset: v0_19)",
     "license": "Apache-2.0",
     "license_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/LICENSE",
     "min_sherpa_onnx_version": "1.10.0",
@@ -1366,7 +1366,7 @@
     "id": "kokoro-zh_en-multi-lang",
     "model_type": "kokoro",
     "developer": "kokoro",
-    "name": "multi-lang",
+    "name": "",
     "language": [
       {
         "lang_code": "zh",
@@ -1387,7 +1387,7 @@
     "compression": true,
     "filesize_mb": 347.95,
     "sha256": "b78e1ac42b852e839cceaafbe88f66806bf5860992d1d7b9a3f2ad1198427aed",
-    "description": "Kokoro TTS — 2 languages, 103 voices",
+    "description": "Kokoro TTS — 2 languages, 103 voices (dataset: multi-lang)",
     "license": "Apache-2.0",
     "license_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/LICENSE",
     "min_sherpa_onnx_version": "1.10.0",
@@ -1479,7 +1479,7 @@
     "id": "ljs-en-ljspeech",
     "model_type": "vits",
     "developer": "ljs",
-    "name": "ljspeech",
+    "name": "",
     "language": [
       {
         "lang_code": "en",
@@ -1494,7 +1494,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-ljs.tar.bz2",
     "compression": true,
     "filesize_mb": 103.99,
-    "description": "Ljs vits TTS — English",
+    "description": "Ljs vits TTS — English (dataset: ljspeech)",
     "license": "Apache-2.0",
     "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -1717,7 +1717,7 @@
     "id": "mimic3-af_ZA-google-low",
     "model_type": "vits",
     "developer": "mimic3",
-    "name": "google",
+    "name": "",
     "language": [
       {
         "lang_code": "af",
@@ -1732,7 +1732,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-mimic3-af_ZA-google-nwu_low.tar.bz2",
     "compression": true,
     "filesize_mb": 76.26,
-    "description": "Mimic3 vits TTS — Afrikaans (low)",
+    "description": "Mimic3 vits TTS — Afrikaans (low) (dataset: google)",
     "license": "AGPL-3.0",
     "license_url": "https://github.com/MycroftAI/mimic3/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -1752,7 +1752,7 @@
     "id": "mimic3-bn-multi_low",
     "model_type": "vits",
     "developer": "mimic3",
-    "name": "multi_low",
+    "name": "",
     "language": [
       {
         "lang_code": "bn",
@@ -1767,7 +1767,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-mimic3-bn-multi_low.tar.bz2",
     "compression": true,
     "filesize_mb": 76.19,
-    "description": "Mimic3 vits TTS — Bangla",
+    "description": "Mimic3 vits TTS — Bangla (dataset: multi_low)",
     "license": "AGPL-3.0",
     "license_url": "https://github.com/MycroftAI/mimic3/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -1822,7 +1822,7 @@
     "id": "mimic3-es_ES-m-low",
     "model_type": "vits",
     "developer": "mimic3",
-    "name": "m",
+    "name": "",
     "language": [
       {
         "lang_code": "es",
@@ -1837,7 +1837,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-mimic3-es_ES-m-ailabs_low.tar.bz2",
     "compression": true,
     "filesize_mb": 76.31,
-    "description": "Mimic3 vits TTS — Spanish (low)",
+    "description": "Mimic3 vits TTS — Spanish (low) (dataset: m)",
     "license": "AGPL-3.0",
     "license_url": "https://github.com/MycroftAI/mimic3/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -1892,7 +1892,7 @@
     "id": "mimic3-fi_FI-harri-tapani",
     "model_type": "vits",
     "developer": "mimic3",
-    "name": "harri",
+    "name": "harri tapani",
     "language": [
       {
         "lang_code": "fi",
@@ -1900,14 +1900,14 @@
         "country": "FI"
       }
     ],
-    "quality": "tapani",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 16000,
     "num_speakers": 1,
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-mimic3-fi_FI-harri-tapani-ylilammi_low.tar.bz2",
     "compression": true,
     "filesize_mb": 63.79,
-    "description": "Mimic3 vits TTS — Finnish (tapani)",
+    "description": "Mimic3 vits TTS — Finnish",
     "license": "AGPL-3.0",
     "license_url": "https://github.com/MycroftAI/mimic3/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -2067,7 +2067,7 @@
     "id": "mimic3-pl_PL-m-low",
     "model_type": "vits",
     "developer": "mimic3",
-    "name": "m",
+    "name": "",
     "language": [
       {
         "lang_code": "pl",
@@ -2082,7 +2082,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-mimic3-pl_PL-m-ailabs_low.tar.bz2",
     "compression": true,
     "filesize_mb": 76.3,
-    "description": "Mimic3 vits TTS — Polish (low)",
+    "description": "Mimic3 vits TTS — Polish (low) (dataset: m)",
     "license": "AGPL-3.0",
     "license_url": "https://github.com/MycroftAI/mimic3/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -2102,7 +2102,7 @@
     "id": "mimic3-tn_ZA-google-low",
     "model_type": "vits",
     "developer": "mimic3",
-    "name": "google",
+    "name": "",
     "language": [
       {
         "lang_code": "tn",
@@ -2117,7 +2117,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-mimic3-tn_ZA-google-nwu_low.tar.bz2",
     "compression": true,
     "filesize_mb": 76.22,
-    "description": "Mimic3 vits TTS — Tswana (low)",
+    "description": "Mimic3 vits TTS — Tswana (low) (dataset: google)",
     "license": "AGPL-3.0",
     "license_url": "https://github.com/MycroftAI/mimic3/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -46372,7 +46372,7 @@
     "id": "piper-en_GB-sweetbbak-amy",
     "model_type": "vits",
     "developer": "piper",
-    "name": "sweetbbak",
+    "name": "sweetbbak amy",
     "language": [
       {
         "lang_code": "en",
@@ -46380,14 +46380,14 @@
         "country": "GB"
       }
     ],
-    "quality": "amy",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 22050,
     "num_speakers": 1,
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-sweetbbak-amy.tar.bz2",
     "compression": true,
     "filesize_mb": 110.24,
-    "description": "Piper vits TTS — English (amy)",
+    "description": "Piper vits TTS — English",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -48743,7 +48743,7 @@
     "id": "piper-en_US-ljspeech-high",
     "model_type": "vits",
     "developer": "piper",
-    "name": "ljspeech",
+    "name": "",
     "language": [
       {
         "lang_code": "en",
@@ -48759,7 +48759,7 @@
     "compression": true,
     "filesize_mb": 110.45,
     "sha256": "00c6408d2409050312193b0d40ae07fde28af7d3d45a56efcc55440db516b935",
-    "description": "Piper vits TTS — English (high)",
+    "description": "Piper vits TTS — English (high) (dataset: ljspeech)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -48781,7 +48781,7 @@
     "id": "piper-en_US-ljspeech-high-fp16",
     "model_type": "vits",
     "developer": "piper",
-    "name": "ljspeech",
+    "name": "",
     "language": [
       {
         "lang_code": "en",
@@ -48797,7 +48797,7 @@
     "compression": true,
     "filesize_mb": 56.01,
     "sha256": "9f50b619ada3ca3d5fd8a5674da5599ceb8bdba68433c4fd816de11aa5ff5fde",
-    "description": "Piper vits TTS — English (high, fp16)",
+    "description": "Piper vits TTS — English (high, fp16) (dataset: ljspeech)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -48818,7 +48818,7 @@
     "id": "piper-en_US-ljspeech-high-int8",
     "model_type": "vits",
     "developer": "piper",
-    "name": "ljspeech",
+    "name": "",
     "language": [
       {
         "lang_code": "en",
@@ -48834,7 +48834,7 @@
     "compression": true,
     "filesize_mb": 32.32,
     "sha256": "916b2526d4ea191f9710bd2753698ac97926ec38eade867408d3f5fd422ca285",
-    "description": "Piper vits TTS — English (high, int8)",
+    "description": "Piper vits TTS — English (high, int8) (dataset: ljspeech)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -48857,7 +48857,7 @@
     "id": "piper-en_US-ljspeech-medium",
     "model_type": "vits",
     "developer": "piper",
-    "name": "ljspeech",
+    "name": "",
     "language": [
       {
         "lang_code": "en",
@@ -48873,7 +48873,7 @@
     "compression": true,
     "filesize_mb": 64.06,
     "sha256": "3dfb4b759d8be032a4903a9538d128b0fda2a06ab1de6cbc2d93a97e2dd83dba",
-    "description": "Piper vits TTS — English (medium)",
+    "description": "Piper vits TTS — English (medium) (dataset: ljspeech)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -48895,7 +48895,7 @@
     "id": "piper-en_US-ljspeech-medium-fp16",
     "model_type": "vits",
     "developer": "piper",
-    "name": "ljspeech",
+    "name": "",
     "language": [
       {
         "lang_code": "en",
@@ -48911,7 +48911,7 @@
     "compression": true,
     "filesize_mb": 34.17,
     "sha256": "c7d26212afe396516745c274bbeb5a1d57d5f081a178027c2ed2a4803b8d24fa",
-    "description": "Piper vits TTS — English (medium, fp16)",
+    "description": "Piper vits TTS — English (medium, fp16) (dataset: ljspeech)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -48932,7 +48932,7 @@
     "id": "piper-en_US-ljspeech-medium-int8",
     "model_type": "vits",
     "developer": "piper",
-    "name": "ljspeech",
+    "name": "",
     "language": [
       {
         "lang_code": "en",
@@ -48948,7 +48948,7 @@
     "compression": true,
     "filesize_mb": 20.11,
     "sha256": "24dc3bd77dd48c291e52c297878d3437c9492f245d823d7f6a06c4bbb67f4b6b",
-    "description": "Piper vits TTS — English (medium, int8)",
+    "description": "Piper vits TTS — English (medium, int8) (dataset: ljspeech)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -51549,7 +51549,7 @@
     "id": "piper-fa_en-rezahedayatfar-ibrahimwalk",
     "model_type": "vits",
     "developer": "piper",
-    "name": "rezahedayatfar",
+    "name": "rezahedayatfar ibrahimwalk",
     "language": [
       {
         "lang_code": "fa",
@@ -51557,14 +51557,14 @@
         "country": "en"
       }
     ],
-    "quality": "ibrahimwalk",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 22050,
     "num_speakers": 1,
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fa_en-rezahedayatfar-ibrahimwalk-medium.tar.bz2",
     "compression": true,
     "filesize_mb": 64.13,
-    "description": "Piper vits TTS — Persian (ibrahimwalk)",
+    "description": "Piper vits TTS — Persian",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -52268,7 +52268,7 @@
     "id": "piper-fr_FR-tjiho-model1",
     "model_type": "vits",
     "developer": "piper",
-    "name": "tjiho",
+    "name": "tjiho model1",
     "language": [
       {
         "lang_code": "fr",
@@ -52276,7 +52276,7 @@
         "country": "FR"
       }
     ],
-    "quality": "model1",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 44100,
     "num_speakers": 1,
@@ -52284,7 +52284,7 @@
     "compression": true,
     "filesize_mb": 64.09,
     "sha256": "e48c52ee3dea03abc8c2d0bce143948b0d8cc50891e466e2a7481e14cf18c52c",
-    "description": "Piper vits TTS — French (model1)",
+    "description": "Piper vits TTS — French",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -52306,7 +52306,7 @@
     "id": "piper-fr_FR-tjiho-model1-fp16",
     "model_type": "vits",
     "developer": "piper",
-    "name": "tjiho",
+    "name": "tjiho model1",
     "language": [
       {
         "lang_code": "fr",
@@ -52314,7 +52314,7 @@
         "country": "FR"
       }
     ],
-    "quality": "model1",
+    "quality": "unknown",
     "quantization": "fp16",
     "sample_rate": 44100,
     "num_speakers": 1,
@@ -52322,7 +52322,7 @@
     "compression": true,
     "filesize_mb": 34.26,
     "sha256": "5d29ac4fcda0a550b1080fc931cec87ebd2da466e6b6009ed29431fa137ef681",
-    "description": "Piper vits TTS — French (model1, fp16)",
+    "description": "Piper vits TTS — French (fp16)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -52343,7 +52343,7 @@
     "id": "piper-fr_FR-tjiho-model1-int8",
     "model_type": "vits",
     "developer": "piper",
-    "name": "tjiho",
+    "name": "tjiho model1",
     "language": [
       {
         "lang_code": "fr",
@@ -52351,7 +52351,7 @@
         "country": "FR"
       }
     ],
-    "quality": "model1",
+    "quality": "unknown",
     "quantization": "int8",
     "sample_rate": 44100,
     "num_speakers": 1,
@@ -52359,7 +52359,7 @@
     "compression": true,
     "filesize_mb": 20.06,
     "sha256": "37b67c70f16495737eb053dad44ce3fb57e6cc1137de33c9ac72b5c4c7f82cb7",
-    "description": "Piper vits TTS — French (model1, int8)",
+    "description": "Piper vits TTS — French (int8)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -52382,7 +52382,7 @@
     "id": "piper-fr_FR-tjiho-model2",
     "model_type": "vits",
     "developer": "piper",
-    "name": "tjiho",
+    "name": "tjiho model2",
     "language": [
       {
         "lang_code": "fr",
@@ -52390,7 +52390,7 @@
         "country": "FR"
       }
     ],
-    "quality": "model2",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 44100,
     "num_speakers": 1,
@@ -52398,7 +52398,7 @@
     "compression": true,
     "filesize_mb": 64.09,
     "sha256": "5b05e0f2532fd9be5306afc43b5046cb62fbb38df9dc323aa60994a6cf35b247",
-    "description": "Piper vits TTS — French (model2)",
+    "description": "Piper vits TTS — French",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -52420,7 +52420,7 @@
     "id": "piper-fr_FR-tjiho-model2-fp16",
     "model_type": "vits",
     "developer": "piper",
-    "name": "tjiho",
+    "name": "tjiho model2",
     "language": [
       {
         "lang_code": "fr",
@@ -52428,7 +52428,7 @@
         "country": "FR"
       }
     ],
-    "quality": "model2",
+    "quality": "unknown",
     "quantization": "fp16",
     "sample_rate": 44100,
     "num_speakers": 1,
@@ -52436,7 +52436,7 @@
     "compression": true,
     "filesize_mb": 34.26,
     "sha256": "e03245aa2dcf8b4fa349455231ebfa3537f5760e730c8dff4b71391357a3e629",
-    "description": "Piper vits TTS — French (model2, fp16)",
+    "description": "Piper vits TTS — French (fp16)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -52457,7 +52457,7 @@
     "id": "piper-fr_FR-tjiho-model2-int8",
     "model_type": "vits",
     "developer": "piper",
-    "name": "tjiho",
+    "name": "tjiho model2",
     "language": [
       {
         "lang_code": "fr",
@@ -52465,7 +52465,7 @@
         "country": "FR"
       }
     ],
-    "quality": "model2",
+    "quality": "unknown",
     "quantization": "int8",
     "sample_rate": 44100,
     "num_speakers": 1,
@@ -52473,7 +52473,7 @@
     "compression": true,
     "filesize_mb": 20.06,
     "sha256": "28b22750bffbcdcb69065bf1151dea552e449a1e729f7fd07ec02a0cc273f942",
-    "description": "Piper vits TTS — French (model2, int8)",
+    "description": "Piper vits TTS — French (int8)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -52496,7 +52496,7 @@
     "id": "piper-fr_FR-tjiho-model3",
     "model_type": "vits",
     "developer": "piper",
-    "name": "tjiho",
+    "name": "tjiho model3",
     "language": [
       {
         "lang_code": "fr",
@@ -52504,7 +52504,7 @@
         "country": "FR"
       }
     ],
-    "quality": "model3",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 44100,
     "num_speakers": 1,
@@ -52512,7 +52512,7 @@
     "compression": true,
     "filesize_mb": 64.14,
     "sha256": "cf8ec38f51687397f9515feca63276a022efde78d6e6a9e868c324b4d74cd58d",
-    "description": "Piper vits TTS — French (model3)",
+    "description": "Piper vits TTS — French",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -52534,7 +52534,7 @@
     "id": "piper-fr_FR-tjiho-model3-fp16",
     "model_type": "vits",
     "developer": "piper",
-    "name": "tjiho",
+    "name": "tjiho model3",
     "language": [
       {
         "lang_code": "fr",
@@ -52542,7 +52542,7 @@
         "country": "FR"
       }
     ],
-    "quality": "model3",
+    "quality": "unknown",
     "quantization": "fp16",
     "sample_rate": 44100,
     "num_speakers": 1,
@@ -52550,7 +52550,7 @@
     "compression": true,
     "filesize_mb": 34.28,
     "sha256": "96b34e45bc6dee42db16341399501439f407acde155c3c51f4660fb6b735037a",
-    "description": "Piper vits TTS — French (model3, fp16)",
+    "description": "Piper vits TTS — French (fp16)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -52571,7 +52571,7 @@
     "id": "piper-fr_FR-tjiho-model3-int8",
     "model_type": "vits",
     "developer": "piper",
-    "name": "tjiho",
+    "name": "tjiho model3",
     "language": [
       {
         "lang_code": "fr",
@@ -52579,7 +52579,7 @@
         "country": "FR"
       }
     ],
-    "quality": "model3",
+    "quality": "unknown",
     "quantization": "int8",
     "sample_rate": 44100,
     "num_speakers": 1,
@@ -52587,7 +52587,7 @@
     "compression": true,
     "filesize_mb": 20.09,
     "sha256": "bf12e13b73c55ff57d54eaf4fa0f0223c738c9549e2b62358fe9814cc2a6c623",
-    "description": "Piper vits TTS — French (model3, int8)",
+    "description": "Piper vits TTS — French (int8)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -55898,7 +55898,7 @@
     "id": "piper-ne_NP-google-low",
     "model_type": "vits",
     "developer": "piper",
-    "name": "google",
+    "name": "",
     "language": [
       {
         "lang_code": "ne",
@@ -55914,7 +55914,7 @@
     "compression": true,
     "filesize_mb": 31.68,
     "sha256": "135690fa3b6d43fe8c5f270c7bbb3fa927eed0a98d6ac07494a7ec70e7607ede",
-    "description": "Piper vits TTS — Nepali (low)",
+    "description": "Piper vits TTS — Nepali (low) (dataset: google)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -55936,7 +55936,7 @@
     "id": "piper-ne_NP-google-low-fp16",
     "model_type": "vits",
     "developer": "piper",
-    "name": "google",
+    "name": "",
     "language": [
       {
         "lang_code": "ne",
@@ -55952,7 +55952,7 @@
     "compression": true,
     "filesize_mb": 18.75,
     "sha256": "792e4bce59538c0bad4508fa162d43ac6a4111b36cb84609cbcb42268539f8df",
-    "description": "Piper vits TTS — Nepali (low, fp16)",
+    "description": "Piper vits TTS — Nepali (low, fp16) (dataset: google)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -55973,7 +55973,7 @@
     "id": "piper-ne_NP-google-low-int8",
     "model_type": "vits",
     "developer": "piper",
-    "name": "google",
+    "name": "",
     "language": [
       {
         "lang_code": "ne",
@@ -55989,7 +55989,7 @@
     "compression": true,
     "filesize_mb": 14.26,
     "sha256": "4a092e639c36d3a6ce2316a936571a3c0aadb82b0ffd80cc01cfe009d39701aa",
-    "description": "Piper vits TTS — Nepali (low, int8)",
+    "description": "Piper vits TTS — Nepali (low, int8) (dataset: google)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -56012,7 +56012,7 @@
     "id": "piper-ne_NP-google-medium",
     "model_type": "vits",
     "developer": "piper",
-    "name": "google",
+    "name": "",
     "language": [
       {
         "lang_code": "ne",
@@ -56028,7 +56028,7 @@
     "compression": true,
     "filesize_mb": 76.53,
     "sha256": "73c1e093451867779ec2b55cc3666de2db058019a2e7760e8c8f294a42caca2a",
-    "description": "Piper vits TTS — Nepali (medium)",
+    "description": "Piper vits TTS — Nepali (medium) (dataset: google)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -56050,7 +56050,7 @@
     "id": "piper-ne_NP-google-medium-fp16",
     "model_type": "vits",
     "developer": "piper",
-    "name": "google",
+    "name": "",
     "language": [
       {
         "lang_code": "ne",
@@ -56066,7 +56066,7 @@
     "compression": true,
     "filesize_mb": 40.13,
     "sha256": "c93d16e65c75f8b1e11e0a9320117538ca4e5c83e72f5d86b99f190b4d04dc13",
-    "description": "Piper vits TTS — Nepali (medium, fp16)",
+    "description": "Piper vits TTS — Nepali (medium, fp16) (dataset: google)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -56087,7 +56087,7 @@
     "id": "piper-ne_NP-google-medium-int8",
     "model_type": "vits",
     "developer": "piper",
-    "name": "google",
+    "name": "",
     "language": [
       {
         "lang_code": "ne",
@@ -56103,7 +56103,7 @@
     "compression": true,
     "filesize_mb": 22.52,
     "sha256": "ca1a5a1d6ec542198709b7b30b30e42a7695eea210344675bf7d99e1fc41e7b5",
-    "description": "Piper vits TTS — Nepali (medium, int8)",
+    "description": "Piper vits TTS — Nepali (medium, int8) (dataset: google)",
     "license": "MIT",
     "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -61950,7 +61950,7 @@
         "country": "VN"
       }
     ],
-    "quality": "int8",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 24000,
     "num_speakers": 10,
@@ -62869,7 +62869,7 @@
     "id": "zh-zh-fanchen-C",
     "model_type": "vits",
     "developer": "zh",
-    "name": "fanchen",
+    "name": "fanchen C",
     "language": [
       {
         "lang_code": "zh",
@@ -62877,14 +62877,14 @@
         "country": "CN"
       }
     ],
-    "quality": "C",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 16000,
     "num_speakers": 187,
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-zh-hf-fanchen-C.tar.bz2",
     "compression": true,
     "filesize_mb": 113.8,
-    "description": "Zh vits TTS — Chinese, 187 voices (C)",
+    "description": "Zh vits TTS — Chinese, 187 voices",
     "license": "Apache-2.0",
     "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -62904,7 +62904,7 @@
     "id": "zh-zh-fanchen-ZhiHuiLaoZhe",
     "model_type": "vits",
     "developer": "zh",
-    "name": "fanchen",
+    "name": "fanchen ZhiHuiLaoZhe",
     "language": [
       {
         "lang_code": "zh",
@@ -62912,14 +62912,14 @@
         "country": "CN"
       }
     ],
-    "quality": "ZhiHuiLaoZhe",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 16000,
     "num_speakers": 1,
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-zh-hf-fanchen-ZhiHuiLaoZhe.tar.bz2",
     "compression": true,
     "filesize_mb": 113.93,
-    "description": "Zh vits TTS — Chinese (ZhiHuiLaoZhe)",
+    "description": "Zh vits TTS — Chinese",
     "license": "Apache-2.0",
     "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -62938,7 +62938,7 @@
     "id": "zh-zh-fanchen-new",
     "model_type": "vits",
     "developer": "zh",
-    "name": "fanchen",
+    "name": "fanchen new",
     "language": [
       {
         "lang_code": "zh",
@@ -62946,14 +62946,14 @@
         "country": "CN"
       }
     ],
-    "quality": "new",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 16000,
     "num_speakers": 1,
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-zh-hf-fanchen-ZhiHuiLaoZhe_new.tar.bz2",
     "compression": true,
     "filesize_mb": 113.87,
-    "description": "Zh vits TTS — Chinese (new)",
+    "description": "Zh vits TTS — Chinese",
     "license": "Apache-2.0",
     "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -62972,7 +62972,7 @@
     "id": "zh-zh-fanchen-unity",
     "model_type": "vits",
     "developer": "zh",
-    "name": "fanchen",
+    "name": "fanchen unity",
     "language": [
       {
         "lang_code": "zh",
@@ -62980,14 +62980,14 @@
         "country": "CN"
       }
     ],
-    "quality": "unity",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 16000,
     "num_speakers": 1,
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-zh-hf-fanchen-unity.tar.bz2",
     "compression": true,
     "filesize_mb": 113.62,
-    "description": "Zh vits TTS — Chinese (unity)",
+    "description": "Zh vits TTS — Chinese",
     "license": "Apache-2.0",
     "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
@@ -63006,7 +63006,7 @@
     "id": "zh-zh-fanchen-wnj",
     "model_type": "vits",
     "developer": "zh",
-    "name": "fanchen",
+    "name": "fanchen wnj",
     "language": [
       {
         "lang_code": "zh",
@@ -63014,14 +63014,14 @@
         "country": "CN"
       }
     ],
-    "quality": "wnj",
+    "quality": "unknown",
     "quantization": "fp32",
     "sample_rate": 16000,
     "num_speakers": 1,
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-zh-hf-fanchen-wnj.tar.bz2",
     "compression": true,
     "filesize_mb": 113.64,
-    "description": "Zh vits TTS — Chinese (wnj)",
+    "description": "Zh vits TTS — Chinese",
     "license": "Apache-2.0",
     "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
     "min_sherpa_onnx_version": "1.0.0",
