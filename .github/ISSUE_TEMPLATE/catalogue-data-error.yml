@@ -1,0 +1,40 @@
+name: Catalogue data error
+description: Wrong name, size, language code, URL, or a missing/incorrect model entry in models.json. Engine behaviour bugs (garbled audio, provisioning failures) belong in rust-tts-wrapper — we'll route misfiled reports.
+title: "data: <model-id> — <field> wrong"
+labels: ["catalogue-data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This registry is data-only: ids, names, languages, sizes, URLs, digests. If the voice *engine* misbehaves (no audio, garbled speech, install/provision failures), please file in [rust-tts-wrapper](https://github.com/AACTools/rust-tts-wrapper/issues) instead — they triage and route data errors here.
+  - type: input
+    id: model-id
+    attributes:
+      label: Model id
+      placeholder: "mimic3-fi_FI-harri-tapani"
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: Which field is wrong?
+      options:
+        - name (display name is a dataset label, swapped, or wrong)
+        - filesize_mb
+        - language (lang_code / language_name / country / iso1)
+        - url (download broken or wrong file)
+        - sha256 (digest mismatch on install)
+        - quality / quantization / sample_rate
+        - Missing model (should be in the registry)
+        - Extra/wrong model entry
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Current vs expected
+      description: What the entry says now, and what it should say (with evidence/source if you have it).
+      placeholder: "name: 'google' → should be '' with dataset in description"
+    validations:
+      required: true
