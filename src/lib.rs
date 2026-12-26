@@ -114,6 +114,13 @@ pub struct ModelInfo {
     /// the checksum gate applies to every fetched byte.
     #[serde(default)]
     pub extra_files: Vec<ExtraFile>,
+    /// voicegarden-lexicons bundle key to route this model through
+    /// when the archive ships no text front-end of its own (e.g.
+    /// `piper-zh_CN-huayan-medium` → `"zh"`). Consumers that compile
+    /// their own front-end (rust-tts-wrapper) provision that bundle
+    /// and phonemize against this model's tokens.
+    #[serde(default)]
+    pub g2p_bundle: Option<String>,
 }
 
 /// One companion file of a multi-file model entry.

@@ -61669,6 +61669,7 @@
     ],
     "deprecated": false,
     "espeak_data": "espeak-ng-data",
+    "g2p_bundle": "zh",
     "aliases": [
       "piper-zh-huayan-medium"
     ],
