@@ -229,6 +229,16 @@ KOKORO_EN_V0_19_VOICES: dict[str, str] = {
 # — only list the fields you want to change or add.
 
 MODEL_OVERRIDES: dict[str, dict] = {
+    # piper-zh_CN-huayan-medium: the archive ships NO text front-end
+    # (no lexicon.txt, no date/number/phone FSTs — verified against
+    # all six sibling piper-zh_CN archives 2026-12-26), so sherpa
+    # cannot tokenize any text. Its tokens are the espeak single-char
+    # IPA inventory, which the voicegarden-lexicons zh bundle's phone
+    # set matches — route it through that bundle's front-end in
+    # consumers that compile one (rust-tts-wrapper).
+    "piper-zh_CN-huayan-medium": {
+        "g2p_bundle": "zh",
+    },
     # Supertonic 3: 31-language multilingual model with 10 preset voices
     # (M1–M5 male, F1–F5 female). The upstream project announced it will be
     # archived (Voice Builder shuts down 2026-08-31), so flag it deprecated.
