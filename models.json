@@ -1624,6 +1624,7 @@
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-melo-tts-en.tar.bz2",
     "compression": true,
     "filesize_mb": 155.22,
+    "sha256": "adba56fceb700e58f024f947b61b1a90532a4bff57f334b9372a8855d194b057",
     "description": "Melo vits TTS — English",
     "license": "MIT",
     "license_url": "https://github.com/myshell-ai/MeloTTS/blob/main/LICENSE",
@@ -1637,8 +1638,7 @@
       "patched"
     ],
     "deprecated": false,
-    "espeak_data": "espeak-ng-data",
-    "sha256": "f87bc5752ea3ec34273a2cc0c5086854c18b6b89dfd0534b5248e86a14cedb5d"
+    "espeak_data": "espeak-ng-data"
   },
   "melo-zh_en-melo-tts": {
     "id": "melo-zh_en-melo-tts",
@@ -1663,7 +1663,8 @@
     "num_speakers": 1,
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-melo-tts-zh_en.tar.bz2",
     "compression": true,
-    "filesize_mb": 159.27,
+    "filesize_mb": 159.47,
+    "sha256": "826530766943389dad1512371db97997f51676922039268178105d79b5db8217",
     "description": "Melo vits TTS — 2 languages",
     "license": "MIT",
     "license_url": "https://github.com/myshell-ai/MeloTTS/blob/main/LICENSE",
@@ -1677,8 +1678,7 @@
       "vits"
     ],
     "deprecated": false,
-    "espeak_data": "espeak-ng-data",
-    "sha256": "e58351ed7149f290a54534538badd4077cdbe6fddc964b24d0bee870415d1514"
+    "espeak_data": "espeak-ng-data"
   },
   "micro-en-v0_8": {
     "id": "micro-en-v0_8",
@@ -57110,120 +57110,6 @@
       "piper-no-talesyntese-medium-int8"
     ]
   },
-  "piper-pl_PL-bass-high": {
-    "id": "piper-pl_PL-bass-high",
-    "model_type": "vits",
-    "developer": "piper",
-    "name": "bass",
-    "language": [
-      {
-        "lang_code": "pl",
-        "language_name": "Polish",
-        "country": "PL"
-      }
-    ],
-    "quality": "high",
-    "quantization": "fp32",
-    "sample_rate": 22050,
-    "num_speakers": 1,
-    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pl_PL-bass-high.tar.bz2",
-    "compression": true,
-    "filesize_mb": 110.22,
-    "sha256": "6640efabebff64f6ad066fa2b048b091961d63c2f5abf75eaebe81ddeeaea1e6",
-    "description": "Piper vits TTS — Polish (high)",
-    "license": "MIT",
-    "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
-    "min_sherpa_onnx_version": "1.0.0",
-    "engines": "sherpa-onnx",
-    "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models",
-    "tags": [
-      "on-device",
-      "sherpa-onnx",
-      "vits",
-      "patched"
-    ],
-    "deprecated": false,
-    "espeak_data": "espeak-ng-data",
-    "aliases": [
-      "piper-pl-bass-high"
-    ]
-  },
-  "piper-pl_PL-bass-high-fp16": {
-    "id": "piper-pl_PL-bass-high-fp16",
-    "model_type": "vits",
-    "developer": "piper",
-    "name": "bass",
-    "language": [
-      {
-        "lang_code": "pl",
-        "language_name": "Polish",
-        "country": "PL"
-      }
-    ],
-    "quality": "high",
-    "quantization": "fp16",
-    "sample_rate": 22050,
-    "num_speakers": 1,
-    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pl_PL-bass-high-fp16.tar.bz2",
-    "compression": true,
-    "filesize_mb": 55.8,
-    "sha256": "364fc3c2c0455c268fedf6eee574bbff12dbdbe155c54ddfa04d747891d7304f",
-    "description": "Piper vits TTS — Polish (high, fp16)",
-    "license": "MIT",
-    "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
-    "min_sherpa_onnx_version": "1.0.0",
-    "engines": "sherpa-onnx",
-    "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models",
-    "tags": [
-      "on-device",
-      "sherpa-onnx",
-      "vits"
-    ],
-    "deprecated": false,
-    "espeak_data": "espeak-ng-data",
-    "aliases": [
-      "piper-pl-bass-high-fp16"
-    ]
-  },
-  "piper-pl_PL-bass-high-int8": {
-    "id": "piper-pl_PL-bass-high-int8",
-    "model_type": "vits",
-    "developer": "piper",
-    "name": "bass",
-    "language": [
-      {
-        "lang_code": "pl",
-        "language_name": "Polish",
-        "country": "PL"
-      }
-    ],
-    "quality": "high",
-    "quantization": "int8",
-    "sample_rate": 22050,
-    "num_speakers": 1,
-    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pl_PL-bass-high-int8.tar.bz2",
-    "compression": true,
-    "filesize_mb": 33.69,
-    "sha256": "e6667ea284c15b90e5fd6350b8005a0a4d7c1ce1cc1ce647ee64d2650a57a12f",
-    "description": "Piper vits TTS — Polish (high, int8)",
-    "license": "MIT",
-    "license_url": "https://github.com/rhasspy/piper1/blob/master/LICENSE",
-    "min_sherpa_onnx_version": "1.0.0",
-    "engines": "sherpa-onnx",
-    "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models",
-    "tags": [
-      "int8",
-      "on-device",
-      "sherpa-onnx",
-      "vits",
-      "patched"
-    ],
-    "deprecated": false,
-    "espeak_data": "espeak-ng-data",
-    "aliases": [
-      "piper-pl-bass-high-int8"
-    ]
-  },
   "piper-pl_PL-darkman-medium": {
     "id": "piper-pl_PL-darkman-medium",
     "model_type": "vits",
@@ -61668,8 +61554,8 @@
       "patched"
     ],
     "deprecated": false,
-    "espeak_data": "espeak-ng-data",
     "g2p_bundle": "zh",
+    "espeak_data": "espeak-ng-data",
     "aliases": [
       "piper-zh-huayan-medium"
     ],
